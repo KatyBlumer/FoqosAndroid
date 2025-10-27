@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Foqos</string>
+    <string name="permission_usage_stats_title">Usage Stats Permission</string>
+    <string name="permission_usage_stats_message">Foqos needs access to usage stats to monitor and block apps during focus sessions.</string>
+    <string name="permission_camera_title">Camera Permission</string>
+    <string name="permission_camera_message">Camera access is needed to scan QR codes.</string>
+    <string name="session_active">Focus session active</string>
+    <string name="apps_blocked">%d apps blocked</string>
+</resources>
