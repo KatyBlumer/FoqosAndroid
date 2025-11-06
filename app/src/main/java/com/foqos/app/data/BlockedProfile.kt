@@ -2,10 +2,7 @@ package com.foqos.app.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverter
 import androidx.room.TypeConverters
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import java.util.Date
 import java.util.UUID
 
@@ -14,7 +11,6 @@ import java.util.UUID
  * Represents a blocking profile with apps/domains to block and strategy
  */
 @Entity(tableName = "profiles")
-@TypeConverters(Converters::class)
 data class BlockedProfile(
     @PrimaryKey
     val id: UUID = UUID.randomUUID(),
@@ -59,7 +55,6 @@ data class BlockedProfile(
  * Equivalent to iOS BlockedProfileSession
  */
 @Entity(tableName = "sessions")
-@TypeConverters(Converters::class)
 data class BlockedProfileSession(
     @PrimaryKey
     val id: UUID = UUID.randomUUID(),
@@ -102,54 +97,4 @@ data class BlockedProfileSchedule(
 
 enum class DayOfWeek {
     MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
-}
-
-/**
- * Type converters for Room database
- */
-class Converters {
-    private val gson = Gson()
-    
-    @TypeConverter
-    fun fromTimestamp(value: Long?): Date? {
-        return value?.let { Date(it) }
-    }
-    
-    @TypeConverter
-    fun dateToTimestamp(date: Date?): Long? {
-        return date?.time
-    }
-    
-    @TypeConverter
-    fun fromUUID(uuid: UUID?): String? {
-        return uuid?.toString()
-    }
-    
-    @TypeConverter
-    fun toUUID(value: String?): UUID? {
-        return value?.let { UUID.fromString(it) }
-    }
-    
-    @TypeConverter
-    fun fromStringList(value: List<String>?): String? {
-        return gson.toJson(value)
-    }
-    
-    @TypeConverter
-    fun toStringList(value: String?): List<String>? {
-        if (value == null) return null
-        val listType = object : TypeToken<List<String>>() {}.type
-        return gson.fromJson(value, listType)
-    }
-    
-    @TypeConverter
-    fun fromSchedule(schedule: BlockedProfileSchedule?): String? {
-        return gson.toJson(schedule)
-    }
-    
-    @TypeConverter
-    fun toSchedule(value: String?): BlockedProfileSchedule? {
-        if (value == null) return null
-        return gson.fromJson(value, BlockedProfileSchedule::class.java)
-    }
 }

@@ -1,0 +1,11 @@
+.gradle/*
+.idea/*
+.DS_Store
+local.properties
+/app/build/generated
+/app/build/intermediates
+/app/build/kotlin/compileDebugKotlin
+/app/build/kspCaches
+/app/build/outputs
+/app/build/tmp
+*.log

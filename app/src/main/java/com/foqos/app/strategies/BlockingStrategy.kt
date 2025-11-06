@@ -2,6 +2,7 @@ package com.foqos.app.strategies
 
 import com.foqos.app.data.BlockedProfile
 import com.foqos.app.data.BlockedProfileSession
+import java.util.UUID
 
 /**
  * Interface for blocking strategies
@@ -35,8 +36,6 @@ interface BlockingStrategy {
         onError: (String) -> Unit
     ): String?
 }
-
-import java.util.UUID
 
 /**
  * Result of NFC/QR scan

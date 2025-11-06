@@ -72,6 +72,7 @@ dependencies {
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
+    implementation("com.google.code.gson:gson:2.13.2")
     
     // NFC
     // Built into Android SDK, no extra dependency needed
